@@ -50,13 +50,13 @@ const store = MongoStore.create(
     {
         mongoUrl: dbUrl,
         crypto: {
-            secret: process.env.SECRET,
-            touchAfter: 24* 3600 //interval in sessions in secounds
-        } 
+            secret: process.env.SECRET
+        },
+        touchAfter: 24* 3600 //interval in sessions in secounds
     }
 );
 
-store.on("error",()=>{
+store.on("error",(err)=>{
     console.log("ERROR IN MONGOSESSION STORE",err);
 });
 
@@ -93,16 +93,6 @@ app.use((req,res,next)=>{
     next();
 });
 
-// app.get("/demouser",async(req,res)=>{
-//     let fakeUser = new User({
-//         email: "student@gmail.com",
-//         username: "delta-student"
-//     });
-
-//     let registeredUser = await User.register(fakeUser,"HelloWorld");
-//     res.send(registeredUser);
-// });
-
 app.use("/listings",listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/",userRouter);
@@ -114,10 +104,11 @@ app.use((req,res,next)=>{
 
 app.use((err,req,res,next)=>{
     let {statusCode = 500 , message = "Page not found" } = err ;
-    res.render("error.ejs",{err})
-    // res.status(statusCode).send(message);
+    res.status(statusCode).render("error.ejs",{err})
+    // .send(message);
 });
 
-app.listen(8080,()=>{
+const PORT = process.env.PORT || 8080;
+app.listen(PORT,()=>{
     console.log("app is listening the port")
 });
