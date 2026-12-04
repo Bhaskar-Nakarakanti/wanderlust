@@ -1,0 +1,70 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- <title>All Listings</title> -->
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (for the compass) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    .navbar {
+      height: 5rem;
+      background-color: #fff;
+      border-bottom: 1px solid #ebebeb;
+    }
+    .nav-link {
+      color: #222 !important;
+    }
+    .btn-search{
+      background-color: #fe424d;
+      color: white;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-3">
+   
+    <!-- your listings here -->
+  </div>
+
+  <!-- Bootstrap JS (needed for the mobile toggle button) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+        <!-- Navigation Links -->
+         <div class="container-fluid">
+
+        <!-- Compass Icon -->
+        <a class="navbar-brand" href="/listings">
+            <i class="fa-regular fa-compass"></i>
+        </a><!DOCTYPE html>
+        <div class="navbar-nav flex-row">
+            <a class="nav-link" href="/listings">Explore</a>&nbsp;
+        </div>
+        <div class="navbar-nav ms-auto">
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search destinations" aria-label="Search"/>
+              <button class="btn-outline theme-success btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+            </form>
+        </div>
+        <div class="navbar-nav flex-row ms-auto">
+           <a class="nav-link" href="/listings/new">Add New Listing</a>
+            <% if(!currUser){%>
+              <a class="nav-link" href="/signup"><b>SignUp</b></a>&nbsp;
+            <a class="nav-link" href="/login"><b>Login</b></a>
+            <%}%>
+            <%if(currUser){%>
+              <a class="nav-link" href="/logout"><b>Logout</b></a>
+            <%}%>
+            
+        </div>
+        
+    </div>
+</nav>
